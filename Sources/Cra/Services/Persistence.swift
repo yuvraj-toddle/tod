@@ -47,7 +47,11 @@ enum AppPaths {
     /// The data folder without CRA_DATA_DIR. The dev bundle must still stay out of the signed application's profile
     /// when opened directly.
     static var defaultSupportDir: URL {
-        let folder = Bundle.main.bundleIdentifier == "dk.kildahl.cra.dev" ? "CraDev" : "Cra"
+        let folder = switch Bundle.main.bundleIdentifier {
+        case "dk.kildahl.cra", nil: "Cra"
+        case "dk.kildahl.cra.dev": "CraDev"
+        default: "Tod"
+        }
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent(folder, isDirectory: true)
     }
